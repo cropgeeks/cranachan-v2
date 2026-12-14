@@ -14,13 +14,22 @@
         
         <div class="row">
           <div class="col">
-            <label for="start" class="form-label mt-4">Start:</label>
-            <input type="number" min="1" max="768075024" class="form-control" id="start" v-model="start">
+            <label class="form-label mt-4">Search between positions (inclusive):</label>
+            <b-input-group>
+              <b-form-input type="number" min="1" max="768075024" class="form-control" id="start" v-model="start" style="padding: 5px;"/>
+              <b-input-group-append style="padding: 5px; text-align: center;"> and </b-input-group-append>
+              <b-form-input type="number" min="1" max="768075024" class="form-control" id="end" v-model="end" style="padding: 5px;"/>
+            </b-input-group>
           </div>
-          <div class="col">
-            <label for="end" class="form-label mt-4">End:</label>
-            <input type="number" min="1" max="768075024" class="form-control" id="end" v-model="end">
-          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+          <b-button variant="link" style="padding-left: 0;" v-on:click="setLength()">Set to full chromosome length</b-button>
+          <div class="row">
+          <small id="lengthHelp" class="form-text text-muted">Note: Searching the whole chromosome may take a significant amount of time and produce very large results.</small> 
+          </div>    
+          </div>     
         </div>
 
         <div class="form-group">
@@ -40,7 +49,7 @@
           <button v-if="!jobRunning" type="submit" v-on:click="onSubmit()" class="btn btn-primary mt-4">Extract</button>
           <button v-else class="btn btn-primary" type="button" disabled> 
             <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-            Loading...
+            Extracting...
           </button>
         </div>
       </fieldset>
@@ -57,7 +66,7 @@ export default {
   data() {
     return {
       chromosomeList: null,
-      completeFile: null,
+      folder: null,
       datasetID: null,
       selectedChromosome: {},
       start: 1,
@@ -114,7 +123,7 @@ export default {
       axios.get("/submitPosition/checkPosition/",
       {
         params: {
-          path: this.completeFile,
+          folder: this.folder,
         },
         headers: {"Content-Type": "application/json"}
       }).then(
@@ -139,7 +148,7 @@ export default {
       axios.get("/submitPosition/getResults/",
       {
         params: {
-          path: this.completeFile,
+          folder: this.folder
         },
         headers: {"Content-Type": "application/json"}
       }).then(
@@ -153,6 +162,11 @@ export default {
         clearInterval(this.interval);
         console.log(error);
       });
+    },
+
+    setLength: function() {
+      this.start = 1,
+      this.end = this.selectedChromosome.length
     },
 
     onSubmit: function() {
@@ -170,7 +184,7 @@ export default {
         headers: {"Content-Type":"application/json"}
       }).then(
           function(response) {
-            this.completeFile = response.data;
+            this.folder = response.data;
             this.checkProgress();
             this.interval = setInterval(this.checkProgress, 5000);
           }.bind(this)

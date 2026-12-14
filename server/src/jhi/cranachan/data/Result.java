@@ -6,11 +6,10 @@ public class Result {
   long start;
   long end;
   long noSNPs;
-  String vcfPath;
   String vcfName;
-  String FJPath;
   String FJName;
   String gene;
+  String folder;
 
   public Result() {
   }
@@ -45,25 +44,17 @@ public class Result {
   public void setNoSNPs(long noSNPs) {
     this.noSNPs = noSNPs;
   }
-  public String getVcfPath() {
-    return vcfPath;
+  public String getFolder() {
+    return folder;
   }
-  public void setVcfPath(String vcfPath) {
-    this.vcfPath = vcfPath;
+  public void setFolder(String folder) {
+    this.folder = folder;
   }
   public String getVcfName() {
     return vcfName;
   }
   public void setVcfName(String vcfName) {
     this.vcfName = vcfName;
-  }
-
-  public String getFJPath() {
-    return FJPath;
-  }
-
-  public void setFJPath(String fJPath) {
-    FJPath = fJPath;
   }
 
   public String getFJName() {

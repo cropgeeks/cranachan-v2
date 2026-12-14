@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="container" style="margin-top: 5px; margin-bottom: 5px;">
     <b-row>
       <b-col class="col-8">
         <b-card no-body>

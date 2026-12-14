@@ -1,5 +1,5 @@
 <template>
-  <div class="container text-light">
+  <div class="container text-light" style="margin: 5px">
     <h1>Cranachan - Data Usage Disclaimer</h1>
 
     <p>Putting in description until disclaimer is part of dataset!</p>
@@ -10,9 +10,10 @@
       <input type="checkbox" class="form-check-input" id="disclaimerCheck" v-model="disclaimerCheck">
       <label class="form-check-label" for="disclaimerCheck">I acknowledge having read and accepted the publication conditions above</label>
     </div>
-
+    <div style="padding-top: 10px">
     <button type="button" class="btn btn-primary" disabled v-if="!disclaimerCheck">Proceed</button>
     <button type="button" class="btn btn-primary" @click="disclaimerAgreed()" v-else>Proceed</button>
+    </div>
   </div>
 </template>
 

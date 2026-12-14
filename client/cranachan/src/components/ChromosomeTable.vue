@@ -29,7 +29,7 @@ export default {
   },
 mounted() {
   this.datasetID = this.$route.params.dataset.id;
-  axios.get("https://ics.hutton.ac.uk/cranachan2/api/refseqs",
+  axios.get("/refseqs",
     {
       params: {
           datasetID: this.datasetID

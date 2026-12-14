@@ -70,7 +70,8 @@ public class SubmitGene {
 		geneNames = geneList.split("\\s*;\\s*");
 
 		long currentTime = System.currentTimeMillis();
-		outputDir = new File(tmp + "/" + currentTime);
+		String folder = tmp + "/" + currentTime;
+		outputDir = new File(folder);
 		outputDir.mkdir();
 		completeFile = new File(outputDir, "complete.txt");		
 
@@ -81,7 +82,7 @@ public class SubmitGene {
 		}).start();
 		
 
-		return completeFile.getAbsolutePath();
+		return Long.toString(currentTime);
   }
 
 	private void runSearch(ServletContext context) {
@@ -129,8 +130,9 @@ public class SubmitGene {
 	@Path("/checkPosition")
 	@GET
 	@Produces(MediaType.APPLICATION_JSON)
-	public Boolean checkPosition(@Context ServletContext context, @QueryParam("path") String path) {
-		completeFile = new File(path);
+	public Boolean checkPosition(@Context ServletContext context, @QueryParam("folder") String folder) {
+		File location = new File(tmp, folder);
+		completeFile = new File(location, "complete.txt");
 		try {
 			return(completeFile.exists());
 		}
@@ -143,9 +145,12 @@ public class SubmitGene {
 	@Path("/getResults")
 	@GET
 	@Produces(MediaType.APPLICATION_JSON)
-	public List<Result> getResults(@Context ServletContext context, @QueryParam("path") String path) {
+	public List<Result> getResults(@Context ServletContext context, @QueryParam("folder") String folder) {
 		String fileContents = "";
-		try (Scanner reader = new Scanner(new File(path))){
+		File location = new File(tmp, folder);
+		completeFile = new File(location, "complete.txt");
+		
+		try (Scanner reader = new Scanner(completeFile)){
 			while(reader.hasNext()) {
 				fileContents += reader.next();
 			}
@@ -188,7 +193,7 @@ public class SubmitGene {
 
 		result.setGene(gene.getName());
 		result.setVcfName(vcfFile.getName());
-		result.setVcfPath(vcfFile.getAbsolutePath());
+		result.setFolder(outputDir.getName());
 		result.setRunning(false);
 	}
 
@@ -291,6 +296,5 @@ public class SubmitGene {
 		}
 
 		result.setFJName(flapJackFileName);
-		result.setFJPath(flapjackPath);
 	}
 }

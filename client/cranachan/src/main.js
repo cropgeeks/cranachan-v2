@@ -10,10 +10,8 @@ Vue.use(BootstrapVue)
 
 // Set base URL based on environment
 let baseUrl = process.env.VUE_APP_BASE_URL
-console.log(baseUrl)
-Axios.defaults.baseURL = ("https://ics.hutton.ac.uk/cranachan2/api/")
+Axios.defaults.baseURL = ("https://cranachan.hutton.ac.uk/api/")
 
-console.log("Axios URL " + Axios.defaults.baseURL)
 Vue.config.productionTip = false
 
 new Vue({

@@ -32,7 +32,7 @@
           <button v-if="!jobRunning" type="submit" v-on:click="onSubmit()" class="btn btn-primary mt-4">Extract</button>
           <button v-else class="btn btn-primary" type="button" disabled> 
             <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-            Loading...
+            Extracting...
           </button>
         </div>
       </fieldset>
@@ -56,7 +56,7 @@ export default {
       sampleList: null,
       selectedSample: {},
       jobRunning: false,
-      completeFile: null,
+      folder: null,
       jsonData: null
     }
   },
@@ -83,7 +83,7 @@ export default {
       axios.get("/submitGene/checkPosition/",
       {
         params: {
-          path: this.completeFile,
+          folder: this.folder,
         },
         headers: {"Content-Type": "application/json"}
       }).then(
@@ -108,7 +108,7 @@ export default {
       axios.get("/submitGene/getResults/",
       {
         params: {
-          path: this.completeFile,
+          folder: this.folder,
         },
         headers: {"Content-Type": "application/json"}
       }).then(
@@ -138,7 +138,7 @@ export default {
         headers: {"Content-Type":"application/json"}
       }).then(
           function(response) {
-            this.completeFile = response.data;
+            this.folder = response.data;
             this.checkProgress();
             this.interval = setInterval(this.checkProgress, 5000);
           }.bind(this)

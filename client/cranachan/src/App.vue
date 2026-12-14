@@ -4,7 +4,7 @@
       <header class="navbar navbar-expand-lg navbar-dark bg-dark">
       
         <div class="container-fluid">
-          <a class="navbar-brand" href="#"><img src="./assets/jhi-white.png" height="60" alt="James Hutton Institute Logo"></a>
+          <router-link to="/" class="navbar-brand"><img src="./assets/jhi-white.png" height="60" alt="James Hutton Institute Logo"></router-link>
           <div class="navbar-text align-items-center">
             <h1>Cranachan</h1>
           </div>
